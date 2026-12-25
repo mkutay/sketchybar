@@ -31,6 +31,11 @@ open)
     LABEL="OPEN"
     COLOR=0xfff5c2e7
     ;;
+move)
+    ICON="󰁁"
+    LABEL="MOVE"
+    COLOR=0xff89dceb
+    ;;
 *)
     sketchybar --set "$NAME" drawing=off
     exit 0
