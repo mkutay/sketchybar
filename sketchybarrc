@@ -120,6 +120,16 @@ sketchybar --add item battery right \
     update_freq=20 \
     script="$PLUGIN_DIR/battery.sh"
 
+# only recompiles when smc_temp.c changes
+make -s -C "$PLUGIN_DIR" smc_temp LDLIBS="-framework IOKit"
+
+sketchybar --add item temp right \
+    --set temp \
+    icon= \
+    icon.color=0xfff5a97f \
+    update_freq=5 \
+    script="$PLUGIN_DIR/temp.sh"
+
 sketchybar --add item volume right \
     --set volume \
     icon.color=0xffa6da95 \
