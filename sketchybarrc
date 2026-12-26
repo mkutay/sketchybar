@@ -63,12 +63,17 @@ sketchybar --add event skhd_mode \
     label.y_offset=-1 \
     --subscribe skhd_mode skhd_mode
 
+# padding_left=1 offsets sketchybar rounding the icon's width up
 sketchybar --add item front_app left \
     --set front_app \
     background.color=0xffcba6f7 \
     background.padding_left=0 \
     background.padding_right=0 \
     icon.y_offset=1 \
+    icon.width=27 \
+    icon.align=center \
+    icon.padding_left=1 \
+    icon.padding_right=0 \
     icon.color=0xff24273a \
     label.drawing=no \
     script="$PLUGIN_DIR/front_app.sh" \
