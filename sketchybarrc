@@ -147,16 +147,16 @@ sketchybar --add item input right \
     update_freq=5 \
     --subscribe input mouse.clicked
 
-sketchybar --add item mic right \
-    --set mic \
-    icon.padding_right=5 \
-    label.padding_left=0 \
-    label.padding_right=0 \
-    icon.color=0xffa6da95 \
-    label.drawing=off \
-    script="$PLUGIN_DIR/mic.sh" \
-    icon= \
-    --subscribe mic mouse.clicked
+# sketchybar --add item mic right \
+#     --set mic \
+#     icon.padding_right=5 \
+#     label.padding_left=0 \
+#     label.padding_right=0 \
+#     icon.color=0xffa6da95 \
+#     label.drawing=off \
+#     script="$PLUGIN_DIR/mic.sh" \
+#     icon= \
+#     --subscribe mic mouse.clicked
 
 ##### Finalizing Setup #####
 sketchybar --update
