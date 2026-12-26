@@ -2,16 +2,26 @@
 
 SOURCE=$(defaults read ~/Library/Preferences/com.apple.HIToolbox.plist AppleCurrentKeyboardLayoutInputSourceID 2>/dev/null)
 
+# selects the layout directly, since faking its shortcut (hyper - v) puts skhd in resize mode
+select_layout() {
+    osascript -l JavaScript -e '
+        ObjC.import("Carbon")
+        function run([id]) {
+            const matches = $.TISCreateInputSourceList($({ TISPropertyInputSourceID: id }), false)
+            $.TISSelectInputSource(ObjC.castRefToObject(matches).firstObject)
+        }' "$1"
+}
+
 case "$SENDER" in
 "mouse.clicked")
     case ${SOURCE} in
     'com.apple.keylayout.ABC')
         LABEL='TR'
-        osascript -e 'tell application "System Events" to key code 9 using {shift down, control down, option down, command down}'
+        select_layout 'com.apple.keylayout.Turkish-QWERTY-PC'
         ;;
     'com.apple.keylayout.Turkish-QWERTY-PC')
         LABEL='EN'
-        osascript -e 'tell application "System Events" to key code 9 using {shift down, control down, option down, command down}'
+        select_layout 'com.apple.keylayout.ABC'
         ;;
     *)
         LABEL=''
